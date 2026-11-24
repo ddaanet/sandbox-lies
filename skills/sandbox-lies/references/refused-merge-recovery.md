@@ -23,7 +23,10 @@ script covers every case observed (below); run it unsandboxed:
    In either case, ask the human partner to run it as
    `! sandbox-lies-recover --apply -C <repo> checkout <branch>` (or
    `merge <commit-ish>`), `<repo>` being what the verdict printed, or the
-   directory the command ran in.
+   directory the command ran in. Under strict mode, in a background session or
+   on Linux with `CLAUDE_CODE_SUBPROCESS_ENV_SCRUB` set, a `!` command runs
+   sandboxed too: there, ask for the mode change instead
+   ([escapes-and-costs.md](escapes-and-costs.md)).
 3. **Never finish a checkout with `git reset --hard <target>`**: it moves the
    current branch to the target instead of switching to it, and drops the
    commits the target lacks. For a `merge --ff-only` that still refuses after

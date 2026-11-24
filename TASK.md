@@ -1,3 +1,3 @@
 ## Current task
 
-v0.5.0 is released. Next is a follow-up pass on three pre-existing medium findings the release's skill reviewer raised in skills/sandbox-lies/references/, outside the release delta. My human partner said to continue with them. First action: the first finding is fixed (the recovery script refuses, exit 2, a merge that was not a fast-forward); take the next `TODO.md` item, the strict-mode `!` caveat in `refused-merge-recovery.md`.
+v0.5.0 is released. Next is a follow-up pass on three pre-existing medium findings the release's skill reviewer raised in skills/sandbox-lies/references/, outside the release delta. My human partner said to continue with them. First action: two findings are fixed; take the last one, the `TODO.md` item on the `excludedCommands` strict-mode contradiction in `escapes-and-costs.md`, grounding it in the sandboxing docs or a probe before editing.
