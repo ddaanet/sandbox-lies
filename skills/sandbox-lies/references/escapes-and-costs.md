@@ -16,10 +16,12 @@ read-only-filesystem error on `.git/index.lock` (recorded by 2026-07-16, CC
 version not recorded). Commands stay sandboxed unless they match an
 `excludedCommands` entry, so a fully covered call still runs unsandboxed. Ask
 the human partner to run the command via `! git …` or to toggle the mode — do
-not retry the same sandboxed command. Strict mode is a user setting, or a
-managed or `--settings` one, which makes the sandbox admin-required: Claude Code
-then ignores the repository's settings that loosen it, `excludedCommands`
-entries included. Check the key rather than assume.
+not retry the same sandboxed command. Strict mode set in managed settings or
+with `--settings` makes the sandbox admin-required: Claude Code then ignores the
+repository's settings that loosen it, `excludedCommands` entries included. Set
+only in user settings it does not, and the project's sandbox settings still
+apply (sandboxing doc, §Turn off the retry with strict sandbox mode). Check the
+key rather than assume.
 
 A `!` command does not always leave the sandbox under strict mode. The
 sandboxing doc (§Turn off the retry with strict sandbox mode) names two cases

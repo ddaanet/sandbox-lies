@@ -1,3 +1,3 @@
 ## Current task
 
-v0.5.0 is released. Next is a follow-up pass on three pre-existing medium findings the release's skill reviewer raised in skills/sandbox-lies/references/, outside the release delta. My human partner said to continue with them. First action: two findings are fixed; take the last one, the `TODO.md` item on the `excludedCommands` strict-mode contradiction in `escapes-and-costs.md`, grounding it in the sandboxing docs or a probe before editing.
+v0.5.0 is released, and the follow-up pass on the three skill-reviewer findings in skills/sandbox-lies/references/ is done and reviewed on `dev`. First action: on my human partner's word, release `dev` onto `main` through `edify:release`; the recovery script's refusal of a merge that was not a fast-forward changes the shipped plugin.
