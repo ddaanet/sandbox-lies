@@ -27,7 +27,8 @@ bullet of `memory/ddaanet/shared-claude.md`.
 ## FR-12 — Recovery script
 
 Exit 0 is nothing left to do, a plan carried out or a dry run printed; 1 a
-failed re-run or act; 2 a usage error or a state it cannot tell. Its use is in
+failed re-run or act; 2 a usage error, a state it cannot tell, or a merge that
+was not a fast-forward. Its use is in
 `skills/sandbox-lies/references/refused-merge-recovery.md`.
 
 ## NFR-2 — Portability

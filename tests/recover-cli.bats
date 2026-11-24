@@ -195,6 +195,25 @@ teardown() {
   assert_bytes d/f $'f v1\n'
 }
 
+@test "exit 2 and nothing touched when the refused merge was not a fast-forward" {
+  build_repo change
+  printf 'other v2\n' >"$REPO/other.txt"
+  g commit -q -a -m diverge
+  PRE=$(g rev-parse HEAD)
+  chmod 555 "$REPO/d"
+  run git -C "$REPO" merge --no-edit feat
+  [ "$status" -ne 0 ]
+  [ "$(g rev-parse HEAD)" = "$PRE" ]
+  thaw
+  local before after
+  before=$(snap)
+  run in_repo --apply merge feat
+  [ "$status" -eq 2 ]
+  [[ "$output" == *"not a fast-forward"* ]] || false
+  after=$(snap)
+  [ "$before" = "$after" ]
+}
+
 @test "exit 2 and nothing touched when git diff fails" {
   scenario merge change
   g config diff.algorithm bogus

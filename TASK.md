@@ -1,3 +1,3 @@
 ## Current task
 
-Release `dev` onto `main` through `edify:release`, once my human partner says go. The Mac checks are done (one bash 3.2 / shellcheck 0.11 test fix landed and was reviewed down to lows), two trigger-less items were dropped at my human partner's call, and `TODO.md` holds only the release item plus the Linux mask item, which waits on a recorded session and is exempted from the empty-todo-at-release goal. First action: on go, load `edify:release` and start its cascade.
+v0.5.0 is released. Next is a follow-up pass on three pre-existing medium findings the release's skill reviewer raised in skills/sandbox-lies/references/, outside the release delta. My human partner said to continue with them. First action: the first finding is fixed (the recovery script refuses, exit 2, a merge that was not a fast-forward); take the next `TODO.md` item, the strict-mode `!` caveat in `refused-merge-recovery.md`.

@@ -9,7 +9,8 @@
 #   sandbox-lies-recover [--apply] [-C <dir>] merge <commit-ish>
 #
 # Exit: 0 nothing left to do, plan carried out, or dry-run printed; 1 the
-# re-run or an act failed; 2 usage error or a state it cannot tell.
+# re-run or an act failed; 2 usage error, a state it cannot tell, or a merge
+# that was not a fast-forward, which the --ff-only re-run cannot replay.
 #
 # Residual bound: a working-tree path is compared with a version by content,
 # as git stores it, only when it is a regular file. Symlinks, directories and
@@ -33,6 +34,8 @@ main() {
   else
     REACHED=0
     PRE=$(git -C "$top" rev-parse HEAD)
+    [ "$SUB" = checkout ] || git -C "$top" merge-base --is-ancestor "$PRE" "$TARGET" ||
+      usage "not a fast-forward: HEAD is not an ancestor of $ARG, and only a fast-forward merge is replayed. Nothing changed."
   fi
   walk_paths
   if [ "$REACHED" -eq 0 ]; then

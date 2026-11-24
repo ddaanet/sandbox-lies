@@ -10,9 +10,10 @@ script covers every case observed (below); run it unsandboxed:
    nothing and prints one line per path. `restore` and `remove` bring a path the
    command touched back to HEAD; `keep` is uncommitted work git carried over,
    left untouched. A last line is the command to re-run, when it did not reach
-   the target. An exit 2 saying `cannot tell` means the state is unknown: act on
-   nothing and report. Any other exit 2 is an argument error: correct the
-   arguments and re-run.
+   the target. An exit 2 saying `cannot tell` means the state is unknown, and
+   one saying `not a fast-forward` means a merge the script cannot replay: in
+   either case act on nothing and report. Any other exit 2 is an argument error:
+   correct the arguments and re-run.
 2. **Carry it out.** Run the same command again with `--apply` placed before the
    subcommand. It does the restores and removals, then re-runs the original
    command once, in one call, if the target was not reached. Under the sandbox's
@@ -35,10 +36,11 @@ script covers every case observed (below); run it unsandboxed:
 
 The script applies when the call ran exactly one such command, and that command
 is `git checkout <branch>` or `git switch <branch>` of a local branch, or
-`git merge <commit-ish>`, with no option but `-q`, `--quiet` or `--ff-only`. If
-that command ran elsewhere (`git -C <dir>`, `cd <dir> &&`), pass the directory
-as `-C <dir>`. For anything else the script does not apply: read `git status`
-and `git log -1` before any re-run and report rather than guess.
+`git merge <commit-ish>` that fast-forwards, with no option but `-q`, `--quiet`
+or `--ff-only`. If that command ran elsewhere (`git -C <dir>`, `cd <dir> &&`),
+pass the directory as `-C <dir>`. For anything else the script does not apply:
+read `git status` and `git log -1` before any re-run and report rather than
+guess.
 
 The script re-runs only the one command it names, so the rest of the call stays
 yours to run, unsandboxed, except where the hook's verdict says a refused path
