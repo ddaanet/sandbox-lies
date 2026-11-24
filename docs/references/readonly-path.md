@@ -127,7 +127,7 @@ With several merge-style segments, `target=` and `match=` still come from the
 first.
 
 A plain `git merge <ref>` on diverged history still prints `recover=merge`. The
-script's re-run line is `merge --ff-only`, which refuses without changing
+script, whose re-run is `merge --ff-only`, exits 2 there without changing
 anything.
 
 The repository for `target=`, `recover=`, `repo=` and `match=` is the one
