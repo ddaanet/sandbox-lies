@@ -20,7 +20,7 @@ through with no output.
 ## Install
 
 ```
-/plugin marketplace add ddaanet/claude-plugins
+/plugin marketplace add ddaanet/plugins
 /plugin install sandbox-lies@ddaanet
 ```
 
